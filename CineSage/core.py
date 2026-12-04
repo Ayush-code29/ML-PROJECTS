@@ -27,4 +27,3 @@ final_prompt = prompt.invoke({"paragraph":para,"format_instructions":parser.get_
 response = model.invoke(final_prompt)
 print(response.text)
 
-# specific task ke liye chat prompt templates use karna
