@@ -1,0 +1,152 @@
+MACHINE LEARNING — QUICK NOTES
+
+1.  What is Machine Learning? Machine Learning (ML) is a branch of
+    Artificial Intelligence that enables computers to learn patterns
+    from data and make predictions or decisions without being explicitly
+    programmed for every task.
+
+Example: An email spam filter learns from examples of spam and non-spam
+emails and predicts whether a new email is spam.
+
+2.  Main Types of Machine Learning
+
+A. Supervised Learning - The model learns from labelled data. - Each
+training example contains input features and the correct output
+(label). - Goal: predict the output for new, unseen data.
+
+Common tasks: - Classification: predicts a category. Example: spam or
+not spam. - Regression: predicts a numerical value. Example: house price
+prediction.
+
+Common algorithms: - Linear Regression - Logistic Regression - Decision
+Tree - Random Forest - Support Vector Machine (SVM) - K-Nearest
+Neighbours (KNN)
+
+B. Unsupervised Learning - The model learns from unlabelled data. -
+There is no predefined target label. - Goal: discover hidden patterns or
+groups.
+
+Common tasks: - Clustering: groups similar data points. Example:
+customer segmentation. - Dimensionality Reduction: reduces the number of
+features while preserving useful information.
+
+Common algorithms: - K-Means Clustering - Hierarchical Clustering -
+DBSCAN - Principal Component Analysis (PCA)
+
+C. Reinforcement Learning - An agent learns by interacting with an
+environment. - It receives rewards or penalties for its actions. - Goal:
+learn a strategy that maximizes cumulative reward.
+
+Example: A game-playing agent learns which actions help it win.
+
+3.  Basic Machine Learning Workflow
+
+4.  Collect data.
+
+5.  Clean and preprocess the data.
+
+6.  Explore the data and understand its patterns.
+
+7.  Select relevant features.
+
+8.  Split data into training and testing sets.
+
+9.  Choose an algorithm.
+
+10. Train the model using training data.
+
+11. Evaluate performance on unseen test data.
+
+12. Tune the model if required.
+
+13. Deploy and monitor the model.
+
+14. Important Terms
+
+-   Dataset: A collection of data used for analysis or model training.
+-   Features: Input variables used by a model.
+-   Label/Target: The output the model is expected to predict.
+-   Training Data: Data used to teach the model.
+-   Testing Data: Separate data used to evaluate the trained model.
+-   Model: A learned mathematical representation of patterns in data.
+-   Prediction: The output produced by a trained model.
+-   Overfitting: The model learns training data too closely, including
+    noise, and performs poorly on new data.
+-   Underfitting: The model is too simple to learn important patterns in
+    the data.
+-   Generalization: The ability to perform well on unseen data.
+
+5.  Training and Testing Split
+
+A dataset is commonly divided into: - Training set: used to fit the
+model. - Test set: used to estimate performance on unseen examples.
+
+A common split is 80% training data and 20% testing data, although the
+correct split depends on the dataset and task.
+
+6.  Model Evaluation
+
+For Classification: - Accuracy: fraction of predictions that are
+correct. - Precision: among predicted positives, how many are actually
+positive. - Recall: among actual positives, how many were correctly
+identified. - F1-score: harmonic mean of precision and recall. -
+Confusion Matrix: table showing correct and incorrect class predictions.
+
+For Regression: - MAE (Mean Absolute Error): average absolute prediction
+error. - MSE (Mean Squared Error): average squared prediction error. -
+RMSE (Root Mean Squared Error): square root of MSE. - R-squared:
+indicates how much target variation is explained by the model.
+
+7.  Bias and Variance
+
+-   High Bias: model is too simple and may underfit.
+-   High Variance: model is too sensitive to training data and may
+    overfit.
+-   A good model balances bias and variance.
+
+8.  Feature Engineering and Preprocessing
+
+-   Missing-value handling: fill or remove missing values appropriately.
+-   Encoding: convert categorical values into numerical representations.
+-   Scaling: bring numerical features to comparable scales.
+-   Feature selection: keep useful features and remove irrelevant ones.
+
+Common scaling methods: - Standardization: transforms values using mean
+and standard deviation. - Min-Max Scaling: maps values to a chosen
+range, commonly 0 to 1.
+
+9.  Important Algorithms — Short Overview
+
+Linear Regression: Predicts a continuous numerical value by learning a
+linear relationship between input features and the target.
+
+Logistic Regression: A classification algorithm that estimates class
+probabilities, commonly used for binary classification.
+
+Decision Tree: Makes predictions using a sequence of feature-based
+decisions.
+
+Random Forest: Combines predictions from multiple decision trees to
+improve robustness and reduce overfitting.
+
+K-Nearest Neighbours (KNN): Predicts using the labels or values of the
+closest training examples.
+
+Support Vector Machine (SVM): Finds a decision boundary that separates
+classes, aiming for a large margin.
+
+K-Means: Partitions data into K clusters based on distance to cluster
+centroids.
+
+10. Real-World Applications
+
+-   Recommendation systems
+-   Fraud detection
+-   Spam filtering
+-   Medical image analysis
+-   Product demand forecasting
+-   Customer segmentation
+-   Speech and image recognition
+-   Predictive maintenance
+
+END OF NOTES
