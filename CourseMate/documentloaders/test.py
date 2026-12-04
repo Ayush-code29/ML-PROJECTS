@@ -1,18 +1,43 @@
+
+from pathlib import Path
+
 from langchain_community.document_loaders import TextLoader
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_google_genai import ChatGoogleGenerativeAI
 from dotenv import load_dotenv
+
 load_dotenv()
+
+# Initialize Gemini
 model = ChatGoogleGenerativeAI(
     model="gemini-3.5-flash-lite"
 )
-prompt = ChatPromptTemplate.from_messages([("system","""you are AI that summarizes the text"""),("Human","""{data}""")])
-loader = TextLoader(
-    "notes.txt"
-)
+
+# Create prompt
+prompt = ChatPromptTemplate.from_messages([
+    ("system", "You are an AI that summarizes the text."),
+    ("human", "{data}")
+])
+
+# Get current Python file directory
+BASE_DIR = Path(__file__).resolve().parent
+
+# Load notes.txt from same directory
+file_path = BASE_DIR / "notes.txt"
+
+loader = TextLoader(str(file_path), encoding="utf-8")
+
 documents = loader.load()
-final_prompt = prompt.format_messages({"data":documents[0].page_content})
+
+# Format prompt
+final_prompt = prompt.format_messages(
+    data=documents[0].page_content
+)
+
+# Generate response
 result = model.invoke(final_prompt)
+
+
 print(result.text)
 
 
