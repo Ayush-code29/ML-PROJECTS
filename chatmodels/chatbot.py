@@ -4,12 +4,20 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.messages import AIMessage, SystemMessage, HumanMessage
 
 load_dotenv()
-
+print("choose your ai mode")
+print("press 1 for Angry mode ")
+print("press 2 for funny mode ")
+choice = int(input("Tell your response"))
+if choice==1:
+    mode = "You are a very angry ai agent"
+elif choice==2:
+    mode = "You are a very funny ai agent"
+else:
+    mode = "You are a romantic, caring virtual AI girlfriend. You are sweet, affectionate and supportive."
 # Initial conversation memory
 message = [
     SystemMessage(
-        content="You are a romantic, caring virtual AI girlfriend. "
-                "You are sweet, affectionate and supportive."
+        content= mode
     )
 ]
 
