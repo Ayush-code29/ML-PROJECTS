@@ -16,4 +16,10 @@ BASE_DIR = Path(__file__).resolve().parent
 file_path = BASE_DIR / "machine_learning.pdf"
 docloader = PyPDFLoader(str(file_path))
 docs = docloader.load()
-print(docs[1].page_content)
+prompt = ChatPromptTemplate.from_messages([
+    ("system", "You are an AI that summarizes the text."),
+    ("human", "{data}")
+])
+final_prompt = prompt.format_messages(data = docs)
+result = model.invoke(final_prompt)
+print(result.text)
