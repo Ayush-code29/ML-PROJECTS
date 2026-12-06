@@ -2,24 +2,20 @@ from langchain_community.vectorstores import Chroma
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from dotenv import load_dotenv
 from langchain_core.documents import Document
-
+from pathlib import Path
+from langchain_community.document_loaders import PyPDFLoader
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 load_dotenv()
 
 # Step 1: Create documents
-docs = [
-    Document(
-        page_content="Python is widely used in Artificial Intelligence.",
-        metadata={"source": "AI_book"}
-    ),
-    Document(
-        page_content="Pandas is used for data analysis in Python.",
-        metadata={"source": "DataScience_book"}
-    ),
-    Document(
-        page_content="Neural networks are used in deep learning.",
-        metadata={"source": "DL_book"}
-    ),
-]
+BASE_DIR = Path(__file__).resolve().parent
+
+# Load notes.txt from same directory
+file_path = BASE_DIR / "deep_learning.pdf"
+docloader = PyPDFLoader(str(file_path))
+docs = docloader.load()
+splitter = RecursiveCharacterTextSplitter(chunk_size=100,chunk_overlap=10)
+chunks = splitter.split_documents(docs)
 
 # Step 2: Create embedding model
 embedding_model = GoogleGenerativeAIEmbeddings(
@@ -28,20 +24,9 @@ embedding_model = GoogleGenerativeAIEmbeddings(
 
 # Step 3: Create vector database
 vectorstore = Chroma.from_documents(
-    documents=docs,
+    documents=chunks,
     embedding=embedding_model,
     persist_directory="chroma-db",
     collection_name="my_collection"
 )
 
-# # Step 4: Perform semantic search
-# result = vectorstore.similarity_search(
-#     "What is used for data analysis?",
-#     k=2
-# )
-
-# # Step 5: Print results
-# for doc in result:
-#     print("Content:", doc.page_content)
-#     print("Metadata:", doc.metadata)
-#     print("-------------------")
