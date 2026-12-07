@@ -10,3 +10,7 @@ def get_length(text:str)-> int :
     return len(text)
 
 llm = ChatGoogleGenerativeAI(model='gemini-3.5-flash-lite')
+#2 tool binding
+llm_with_tool = llm.bind_tools([get_length])
+result = llm.invoke("Hello")
+print(result)
