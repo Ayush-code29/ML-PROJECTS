@@ -12,14 +12,18 @@ def get_length(text:str)-> int :
 llm = ChatGoogleGenerativeAI(model='gemini-3.5-flash-lite')
 #2 tool binding
 llm_with_tool = llm.bind_tools([get_length])
-result = llm.invoke("Hello")
-result2 = llm_with_tool.invoke("Hello")
-print(result)
-print()
-print()
-print()
-print()
-print()
-print(result2)
+# result = llm.invoke("Hello")
+# result2 = llm_with_tool.invoke("Hello")
+
 # when to use those tools
 # LLM find out which tool is to be used
+# result = llm.invoke("return the no. of characters in given string : 'hello how are you'")
+result = llm_with_tool.invoke("return the no. of characters in given string : 'hello how are you'")
+
+if result.tool_calls:
+    tool_call = result.tool_calls[0];
+tool_name = tool_call["name"]
+tool_args = tool_call['args']
+tool_result = get_length.invoke(tool_call['args'])
+final_response = llm_with_tool.invoke("the length of text is {tool_result}")
+print(final_response.text)
