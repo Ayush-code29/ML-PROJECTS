@@ -18,3 +18,11 @@ for emo in unique_emotions:
 df['emotion'] = df['emotion'].map(emotion_numbers)
 df['text'] = df['text'].apply(lambda x : x.lower())
 df['text'] = df['text'].apply(remove_punc)
+def remove_numbers(txt):
+    new = ""
+    for i in txt:
+        if not i.isdigit():
+            new = new + i
+    return new
+
+df['text'] = df['text'].apply(remove_numbers)
