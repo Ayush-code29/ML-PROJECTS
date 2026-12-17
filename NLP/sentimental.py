@@ -40,3 +40,13 @@ def remove_emojis(txt):
 df['text'] = df['text'].apply(remove_emojis)
 nltk.download('punkt')
 nltk.download('stopwords')
+stop_words = set(stopwords.words('english'))
+def remove(txt):
+  words = txt.split()
+  cleaned = []
+  for i in words:
+    if not i in stop_words:
+      cleaned.append(i)
+
+  return ' '.join(cleaned)
+df['text'] = df['text'].apply(remove)
