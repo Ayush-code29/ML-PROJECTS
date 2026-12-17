@@ -3,6 +3,9 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 import string
+import nltk
+from nltk.corpus import stopwords
+from nltk.tokenize import word_tokenize
 def remove_punc(txt):
   return txt.translate(str.maketrans('','',string.punctuation))
 
@@ -35,3 +38,5 @@ def remove_emojis(txt):
     return new
 
 df['text'] = df['text'].apply(remove_emojis)
+nltk.download('punkt')
+nltk.download('stopwords')
