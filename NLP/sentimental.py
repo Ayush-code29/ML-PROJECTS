@@ -26,3 +26,12 @@ def remove_numbers(txt):
     return new
 
 df['text'] = df['text'].apply(remove_numbers)
+
+def remove_emojis(txt):
+    new = ""
+    for i in txt:
+        if i.isascii():
+            new += i
+    return new
+
+df['text'] = df['text'].apply(remove_emojis)
