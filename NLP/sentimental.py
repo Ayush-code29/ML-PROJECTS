@@ -2,6 +2,10 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
+import string
+def remove_punc(txt):
+  return txt.translate(str.maketrans('','',string.punctuation))
+
 df = pd.read_csv('train.txt',sep = ';',header = None,names = ['text','emotion'])
 
 unique_emotions = df['emotion'].unique()
@@ -13,3 +17,4 @@ for emo in unique_emotions:
 
 df['emotion'] = df['emotion'].map(emotion_numbers)
 df['text'] = df['text'].apply(lambda x : x.lower())
+df['text'] = df['text'].apply(remove_punc)
