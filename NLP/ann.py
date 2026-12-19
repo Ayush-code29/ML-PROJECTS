@@ -31,3 +31,13 @@ model = keras.Sequential([
     layers.Dense(8,activation= 'relu'),
     layers.Dense(1,activation = 'sigmoid')
 ])
+model.compile(optimizer='opt',loss = 'binary_crossentropy',metrics= ['accuracy'])
+history_full = model.fit(X_train, y_train, epochs=100, batch_size=len(X_train), verbose=1)
+
+history = model.fit(
+    X_train.values,y_train.values,
+    validation_data = (X_test.values,y_test.values),
+    epochs = 100,batch_size = 1 , verbose = 1
+)
+
+history_minibatch = model.fit(X_train, y_train, epochs=100, batch_size=100, verbose=1)
