@@ -15,3 +15,9 @@ df = pd.DataFrame({
     "needs_water": [1, 1, 1, 0, 0, 0, 0, 1,
                     0, 1, 0, 1, 0, 0, 1, 1]
 })
+X = df[['soil_moisture', 'temperature_c', 'sunlight_hours']]
+y = df['needs_water']
+
+X_min = X.min()
+X_max = X.max()
+X_scaled = (X - X_min) / (X_max - X_min + 1e-8)
