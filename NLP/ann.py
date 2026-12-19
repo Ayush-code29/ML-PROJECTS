@@ -21,3 +21,13 @@ y = df['needs_water']
 X_min = X.min()
 X_max = X.max()
 X_scaled = (X - X_min) / (X_max - X_min + 1e-8)
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X_scaled, y, test_size=0.25, random_state=42, stratify=y
+)
+
+model = keras.Sequential([
+    layers.Input(shape= (X_train.shape[1])),
+    layers.Dense(8,activation= 'relu'),
+    layers.Dense(1,activation = 'sigmoid')
+])
