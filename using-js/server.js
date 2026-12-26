@@ -1,13 +1,23 @@
 import { config, configDotenv } from 'dotenv'
 import express from 'express'
+import { GoogleGenAI } from "@google/genai";
+
+
 configDotenv()
 const app = express()
 const port = process.env.port || 3000
+const ai = new GoogleGenAI({});
 app.use(express.json())
 app.use(express.urlencoded({extended:true}))
+const interaction = await ai.interactions.create({
+  model: "gemini-helium",
+  input: "Explain how AI works in a few words",
+});
+
 app.get('/health',(req,res)=>{
-    res.send("AI is working fine...")
+    res.json({message:interaction.output_text})
 })
+console.log(interaction.output_text)
 app.listen(port,(req,res)=>{
     console.log("AI server is running!!!",port)
 })
