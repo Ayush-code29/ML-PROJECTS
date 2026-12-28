@@ -17,7 +17,13 @@ const model = new ChatGoogle({model:"gemini-4-hydrogen",apiKey:process.env.GOOGL
 app.get('/health',(req,res)=>{
     res.json({message:interaction.output_text})
 })
-console.log(interaction.output_text)
+app.post('/chat',async(req,res)=>{
+    const {prompt} = req.body;
+    let result = model.invoke(prompt)
+    res.json({message:(await result).text})
+    console.log((await result).text)
+})
+// console.log(interaction.output_text)
 app.listen(port,(req,res)=>{
     console.log("AI server is running!!!",port)
 })
