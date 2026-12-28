@@ -13,16 +13,16 @@ app.use(express.urlencoded({extended:true}))
 //   input: "Explain how AI works in a few words",
 //   stream:true
 // });
-const model = new ChatGoogle({model:"gemini-4-hydrogen",apiKey:process.env.GOOGLE_API_KEY})
+// const model = new ChatGoogle({model:"gemini-4-hydrogen",apiKey:process.env.GOOGLE_API_KEY})
 // app.get('/health',(req,res)=>{
 //     res.json({message:interaction.output_text})
 // })
-app.post('/chat',async(req,res)=>{
-    const {prompt} = req.body;
-    let result = model.invoke(prompt)
-    res.json({message:(await result).text})
-    console.log((await result).text)
-})
+// app.post('/chat',async(req,res)=>{
+//     const {prompt} = req.body;
+//     let result = model.invoke(prompt)
+//     res.json({message:(await result).text})
+//     console.log((await result).text)
+// })
 // console.log(interaction.output_text)
 app.listen(port,(req,res)=>{
     console.log("AI server is running!!!",port)
