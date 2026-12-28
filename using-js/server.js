@@ -12,7 +12,7 @@ app.use(express.urlencoded({extended:true}))
 //   input: "Explain how AI works in a few words",
 //   stream:true
 // });
-
+const model = new
 app.get('/health',(req,res)=>{
     res.json({message:interaction.output_text})
 })
