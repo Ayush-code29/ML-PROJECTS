@@ -1,6 +1,7 @@
 import { config, configDotenv } from 'dotenv'
 import express from 'express'
 import { GoogleGenAI } from "@google/genai";
+import { ChatGoogle } from '@langchain/google';
 configDotenv()
 const app = express()
 const port = process.env.port || 3000
@@ -12,7 +13,7 @@ app.use(express.urlencoded({extended:true}))
 //   input: "Explain how AI works in a few words",
 //   stream:true
 // });
-const model = new
+const model = new ChatGoogle({model:"gemini-4-hydrogen",apiKey:process.env.GOOGLE_API_KEY})
 app.get('/health',(req,res)=>{
     res.json({message:interaction.output_text})
 })
