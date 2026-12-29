@@ -14,7 +14,6 @@ const model = new ChatGoogle({
     apiKey: process.env.GOOGLE_API_KEY
 })
 
-// Test Gemini
 const result = await model.invoke("Hello, I am Ayush")
 
 console.log(result.content)
